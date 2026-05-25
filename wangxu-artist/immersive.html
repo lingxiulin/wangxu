@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>王旭 — 工笔画家</title>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --vermilion:#B5441C;
+  --ink-deep:#2C2C2C;
+  --ink-mid:#5A4A3A;
+  --cyan:#4A7C59;
+  --sj:'ZCOOL XiaoWei','瘦金体','STFangsong',serif;
+  --hei:'Noto Sans SC',sans-serif;
+}
+html,body{width:100%;height:100%;overflow-x:hidden}
+
+/* 全屏画作背景（高斯模糊20px + 透明度65% + 米白遮罩） */
+.painting-bg{
+  position:fixed;inset:0;z-index:0;
+  /* 【背景图片路径】修改此处 URL 即可更换背景画作 */
+  background:url('assets/images/image.png') center center/cover no-repeat;
+  background-attachment:fixed;
+  filter:blur(20px) brightness(0.9) saturate(0.95);
+  opacity:0.65;
+  will-change:transform;
+}
+.painting-overlay{
+  position:fixed;inset:0;z-index:1;
+  background:rgba(253,251,247,.38);
+  pointer-events:none;
+}
+.scroll-wrap{position:relative;z-index:10;min-height:100vh}
+
+/* 首屏 */
+.hero{position:relative;width:100%;height:100vh;min-height:580px}
+
+/* 左上角画家名（竖排·瘦金体） */
+.artist-name{
+  position:absolute;top:6vh;left:4vw;
+  writing-mode:vertical-rl;text-orientation:mixed;
+  font-family:var(--sj);
+  font-size:clamp(2.4rem,5.5vw,5rem);
+  color:rgba(44,44,44,.93);
+  text-shadow:0 2px 10px rgba(255,255,255,.7),0 0 2px rgba(0,0,0,.1);
+  letter-spacing:.18em;line-height:1.2;
+  opacity:0;animation:fadeIn 2s ease .5s forwards;
+}
+.artist-name .sub{
+  display:block;font-size:.38em;
+  color:rgba(90,74,58,.82);
+  margin-top:.9em;letter-spacing:.35em;
+  writing-mode:vertical-rl;
+}
+
+/* 右上角点睛语 */
+.tagline{
+  position:absolute;top:6vh;right:4.5vw;
+  writing-mode:vertical-rl;text-orientation:mixed;
+  font-family:var(--sj);
+  font-size:clamp(.9rem,1.5vw,1.4rem);
+  color:rgba(90,74,58,.92);
+  text-shadow:0 2px 8px rgba(255,255,255,.55);
+  letter-spacing:.28em;line-height:2.1;
+  opacity:0;animation:fadeIn 2.5s ease 1s forwards;
+}
+
+/* 底部导航（如意云纹下划线） */
+.bottom-nav{
+  position:absolute;bottom:6vh;left:50%;
+  transform:translateX(-50%);
+  display:flex;gap:4vw;
+  opacity:0;animation:fadeInUp 2s ease 1.5s forwards;
+}
+.bottom-nav a{
+  font-family:var(--sj);font-weight:400;
+  font-size:clamp(1rem,1.5vw,1.4rem);
+  color:rgba(44,44,44,.88);text-decoration:none;
+  letter-spacing:.35em;
+  text-shadow:0 2px 8px rgba(255,255,255,.6);
+  transition:color .3s,letter-spacing .3s;
+  position:relative;padding-bottom:4px;
+}
+.bottom-nav a::after{
+  content:'';position:absolute;bottom:0;left:0;
+  width:0;height:1.5px;
+  background:var(--vermilion);
+  transition:width .35s;
+}
+.bottom-nav a:hover{color:var(--vermilion);letter-spacing:.45em}
+.bottom-nav a:hover::after{width:100%}
+
+/* 滚动提示 */
+.scroll-hint{
+  position:absolute;bottom:14vh;left:50%;
+  transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  opacity:0;animation:fadeIn 3.5s ease 2.5s forwards;
+}
+.scroll-hint-line{
+  width:1px;height:32px;
+  background:linear-gradient(to bottom,transparent,rgba(90,74,58,.5));
+  animation:pulse 1.8s ease-in-out infinite;
+}
+.scroll-hint-text{
+  font-family:var(--sj);font-size:.75rem;
+  color:rgba(90,74,58,.65);letter-spacing:.4em;
+  text-shadow:0 2px 6px rgba(255,255,255,.45);
+}
+
+/* 遮罩 */
+.mask{position:fixed;inset:0;background:rgba(12,8,4,.35);z-index:190;opacity:0;pointer-events:none;transition:opacity .4s}
+.mask.on{opacity:1;pointer-events:auto}
+
+/* 侧边栏 */
+.panel{
+  position:fixed;top:0;right:0;
+  width:min(440px,90vw);height:100vh;z-index:200;
+  transform:translateX(100%);
+  transition:transform .5s cubic-bezier(.25,.46,.45,.94);
+}
+.panel.open{transform:translateX(0)}
+.panel-inner{
+  width:100%;height:100%;
+  background:rgba(238,228,208,.93);
+  backdrop-filter:blur(20px)saturate(.9);
+  -webkit-backdrop-filter:blur(20px)saturate(.9);
+  border-left:3px solid var(--vermilion);
+  overflow-y:auto;padding:5vh 5vw 4vh;position:relative;
+}
+/* 如意云纹边框 */
+.panel-inner::before{
+  content:'';position:absolute;inset:0;
+  border:1.5px solid transparent;
+  border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Crect width='24' height='24' fill='rgba(238,228,208,0.93)'/%3E%3Cpath d='M0 12 Q5 8 8 12 Q11 16 12 12 Q13 8 16 12 Q19 16 24 12' fill='none' stroke='%234A3A2A' stroke-width='1'/%3E%3Cpath d='M12 0 Q8 5 12 8 Q16 11 12 12 Q8 13 12 16 Q16 19 12 24' fill='none' stroke='%234A3A2A' stroke-width='1'/%3E%3Ccircle cx='12' cy='12' r='1.5' fill='%234A3A2A' opacity='0.5'/%3E%3C/svg%3E") 12 round;
+  pointer-events:none;
+}
+.panel-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:3vh;padding-bottom:1.2vh;
+  border-bottom:1.5px solid rgba(74,60,42,.25);
+}
+.panel-title{
+  font-family:var(--sj);font-size:clamp(1.4rem,3vw,1.9rem);
+  color:rgba(44,44,44,.9);letter-spacing:.28em;
+}
+.panel-close{
+  background:none;border:1.5px solid rgba(74,59,42,.5);
+  width:38px;height:38px;cursor:pointer;
+  font-family:var(--sj);font-size:1.1rem;
+  color:rgba(74,59,42,.8);
+  display:flex;align-items:center;justify-content:center;
+  transition:background .25s,color .25s;
+}
+.panel-close:hover{background:var(--vermilion);color:#fff;border-color:var(--vermilion)}
+.panel-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.panel-item{
+  position:relative;overflow:hidden;cursor:pointer;
+  aspect-ratio:1/1;
+  border:1.5px solid transparent;
+  border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Crect width='20' height='20' fill='%23F5EDDF'/%3E%3Cpath d='M0 10 Q4 6 7 10 Q10 14 10 10 Q10 6 13 10 Q16 14 20 10' fill='none' stroke='%234A3A2A' stroke-width='1'/%3E%3Ccircle cx='10' cy='10' r='1.5' fill='%234A3A2A' opacity='0.5'/%3E%3C/svg%3E") 10 round;
+}
+.panel-item img{width:100%;height:100%;object-fit:cover;transition:transform .4s;filter:sepia(.05)saturate(.95)}
+.panel-item:hover img{transform:scale(1.06)}
+.panel-caption{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:8px 10px;
+  background:linear-gradient(transparent,rgba(25,15,5,.7));
+  font-family:var(--sj);font-size:.92rem;
+  color:rgba(253,251,247,.96);letter-spacing:.15em;
+  transform:translateY(110%);transition:transform .3s;
+}
+.panel-item:hover .panel-caption{transform:translateY(0)}
+
+/* 灯箱 */
+.lightbox{position:fixed;inset:0;z-index:300;background:rgba(8,5,2,.92);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .4s}
+.lightbox.open{opacity:1;pointer-events:auto}
+.lightbox img{max-width:88vw;max-height:88vh;object-fit:contain;box-shadow:0 0 60px rgba(0,0,0,.6);border:1.5px solid rgba(181,68,28,.4)}
+.lb-close{position:absolute;top:4vh;right:4vw;background:none;border:1.5px solid rgba(200,175,140,.5);color:rgba(220,205,180,.9);font-family:var(--sj);font-size:1.4rem;width:50px;height:50px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .25s,color .25s}
+.lb-close:hover{background:var(--vermilion);color:#fff;border-color:var(--vermilion)}
+.lb-caption{position:absolute;bottom:6vh;left:50%;transform:translateX(-50%);font-family:var(--sj);font-size:clamp(1rem,2.2vw,1.4rem);color:rgba(230,215,190,.9);letter-spacing:.28em;text-shadow:0 0 8px rgba(0,0,0,.6);white-space:nowrap}
+
+/* 滚动内容 */
+.content-layer{position:relative;z-index:10;padding:8vh 6vw 12vh;max-width:900px;margin:0 auto}
+.c-section{opacity:0;transform:translateY(20px);transition:opacity .9s ease,transform .9s ease;margin-bottom:8vh}
+.c-section.vis{opacity:1;transform:translateY(0)}
+.c-heading{
+  font-family:var(--sj);font-size:clamp(1.4rem,3vw,2.2rem);
+  color:rgba(44,44,44,.96);
+  text-shadow:0 2px 6px rgba(255,255,255,.5);
+  letter-spacing:.35em;margin-bottom:1.2em;
+  padding-left:1.2em;
+  border-left:3px solid var(--vermilion);
+}
+.c-body{
+  font-family:var(--hei);font-size:clamp(1rem,1.5vw,1.2rem);
+  color:rgba(90,74,58,.9);
+  text-shadow:0 1px 4px rgba(255,255,255,.4);
+  line-height:2.4;letter-spacing:.05em;
+}
+.ink-line{width:100%;max-width:220px;height:1.5px;margin:2.5vh auto;background:linear-gradient(to right,transparent,rgba(181,68,28,.4),transparent)}
+
+/* 蝴蝶浮动 */
+.butterfly{position:absolute;width:42px;height:42px;opacity:.45;animation:float 4s ease-in-out infinite;pointer-events:none}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-16px) rotate(5deg)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeInUp{from{opacity:0;transform:translateX(-50%)translateY(12px)}to{opacity:1;transform:translateX(-50%)translateY(0)}}
+@keyframes pulse{0%,100%{opacity:.4;transform:scaleY(.8)}50%{opacity:1;transform:scaleY(1)}}
+
+/* 移动端 */
+@media(max-width:768px){.artist-name{font-size:clamp(1.8rem,7vw,2.8rem);top:4vh;left:5vw}.tagline{font-size:clamp(.78rem,3vw,1rem);top:4vh;right:5vw}.bottom-nav{gap:6vw;bottom:11vh}}
+@media(max-width:480px){.tagline{display:none}.bottom-nav{gap:5vw;flex-wrap:wrap;justify-content:center;max-width:90vw}}
+</style>
+</head>
+<body>
+
+<div class="painting-bg" id="paintingBg"></div>
+<div class="painting-overlay"></div>
+<div class="mask" id="mask"></div>
+
+<!-- 蝴蝶装饰 -->
+<svg class="butterfly" style="top:15%;left:78%;" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <g fill="none" stroke="#4A7C9B" stroke-width="1.2">
+    <ellipse cx="24" cy="24" rx="14" ry="10" transform="rotate(-30 24 24)"/>
+    <ellipse cx="24" cy="24" rx="14" ry="10" transform="rotate(30 24 24)"/>
+    <ellipse cx="24" cy="30" rx="8" ry="6" transform="rotate(-15 24 30)"/>
+    <ellipse cx="24" cy="30" rx="8" ry="6" transform="rotate(15 24 30)"/>
+    <line x1="24" y1="18" x2="24" y2="40" stroke-width="1"/>
+  </g>
+</svg>
+
+<div class="scroll-wrap">
+  <section class="hero">
+    <div class="artist-name" aria-label="王旭 工笔画家">王旭<span class="sub">工笔画家</span></div>
+    <div class="tagline" aria-label="格物致知 以形写神">格物致知<br>以形写神</div>
+
+    <nav class="bottom-nav" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="#" id="galleryTrigger">作品精选</a>
+      <a href="about.html">画家简介</a>
+      <a href="exhibitions.html">展览经历</a>
+      <a href="publications.html">出版著作</a>
+    </nav>
+
+    <div class="scroll-hint" aria-hidden="true">
+      <div class="scroll-hint-line"></div>
+      <span class="scroll-hint-text">向 下 探 索</span>
+    </div>
+  </section>
+
+  <div class="content-layer">
+    <div class="c-section" data-scroll>
+      <h2 class="c-heading">以精微之笔，写自然之意</h2>
+      <p class="c-body">王旭，河北省唐山人，1970年8月生，1994年毕业于河北师范大学美术系国画专业。现任河北艺术职业学院美术系骨干教师，北京工笔重彩画会会员，河北省美术研究所研究员，河北省美术家协会会员。</p>
+      <div class="ink-line"></div>
+    </div>
+    <div class="c-section" data-scroll>
+      <h2 class="c-heading">艺术理念</h2>
+      <p class="c-body">继承宋画精髓，在工笔画的精微刻画中追求意境的深远与气韵的生动。每一笔、每一色，皆是对自然的敬畏与对艺术的虔诚。无论是荷塘栖鸟，还是枝头繁花，皆体现出画家对自然的细致观察与深厚情感。</p>
+      <div class="ink-line"></div>
+    </div>
+    <div class="c-section" data-scroll>
+      <h2 class="c-heading">收藏与荣誉</h2>
+      <p class="c-body">作品被中国外交部、驻泰国宋卡总领馆、吴冠中艺术馆、河北省政协文史馆、唐山博物馆、沧州博物馆等机构收藏。2000年受国务院侨务办公室派遣赴泰国讲学，2020年受以色列和韩国大使馆邀请制作五集艺术专题片《中国工笔画》。</p>
+      <div class="ink-line"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 【已去掉印章】 -->
+
+<!-- 作品精选侧边栏（右侧滑出） -->
+<aside class="panel" id="galleryPanel" aria-label="作品精选" aria-hidden="true">
+  <div class="panel-inner">
+    <div class="panel-header">
+      <h2 class="panel-title">作品精选</h2>
+      <button class="panel-close" id="panelClose" aria-label="关闭">✕</button>
+    </div>
+    <div class="panel-grid">
+      <div class="panel-item" data-src="assets/images/work-01-(2000).jpg" data-caption="《工笔01》2000年 · 纸本矿物色"><img src="assets/images/work-01-(2000).jpg" alt="工笔01" loading="lazy"><div class="panel-caption">《工笔01》2000</div></div>
+      <div class="panel-item" data-src="assets/images/work-02-(2001).jpg" data-caption="《工笔02》2001年 · 纸本矿物色"><img src="assets/images/work-02-(2001).jpg" alt="工笔02" loading="lazy"><div class="panel-caption">《工笔02》2001</div></div>
+      <div class="panel-item" data-src="assets/images/work-03-(2002).jpg" data-caption="《工笔03》2002年 · 纸本矿物色"><img src="assets/images/work-03-(2002).jpg" alt="工笔03" loading="lazy"><div class="panel-caption">《工笔03》2002</div></div>
+      <div class="panel-item" data-src="assets/images/work-04-(2003).jpg" data-caption="《工笔04》2003年 · 纸本矿物色"><img src="assets/images/work-04-(2003).jpg" alt="工笔04" loading="lazy"><div class="panel-caption">《工笔04》2003</div></div>
+      <div class="panel-item" data-src="assets/images/work-05-(2004).jpg" data-caption="《工笔05》2004年 · 纸本矿物色"><img src="assets/images/work-05-(2004).jpg" alt="工笔05" loading="lazy"><div class="panel-caption">《工笔05》2004</div></div>
+      <div class="panel-item" data-src="assets/images/work-06-(2005).jpg" data-caption="《工笔06》2005年 · 纸本矿物色"><img src="assets/images/work-06-(2005).jpg" alt="工笔06" loading="lazy"><div class="panel-caption">《工笔06》2005</div></div>
+      <div class="panel-item" data-src="assets/images/work-07-(2006).jpg" data-caption="《工笔07》2006年 · 纸本矿物色"><img src="assets/images/work-07-(2006).jpg" alt="工笔07" loading="lazy"><div class="panel-caption">《工笔07》2006</div></div>
+      <div class="panel-item" data-src="assets/images/work-08-(2007).jpg" data-caption="《工笔08》2007年 · 纸本矿物色"><img src="assets/images/work-08-(2007).jpg" alt="工笔08" loading="lazy"><div class="panel-caption">《工笔08》2007</div></div>
+      <div class="panel-item" data-src="assets/images/work-09-(2008).jpg" data-caption="《工笔09》2008年 · 纸本矿物色"><img src="assets/images/work-09-(2008).jpg" alt="工笔09" loading="lazy"><div class="panel-caption">《工笔09》2008</div></div>
+      <div class="panel-item" data-src="assets/images/work-10-(2009).jpg" data-caption="《工笔10》2009年 · 纸本矿物色"><img src="assets/images/work-10-(2009).jpg" alt="工笔10" loading="lazy"><div class="panel-caption">《工笔10》2009</div></div>
+      <div class="panel-item" data-src="assets/images/work-11-(2010).jpg" data-caption="《工笔11》2010年 · 纸本矿物色"><img src="assets/images/work-11-(2010).jpg" alt="工笔11" loading="lazy"><div class="panel-caption">《工笔11》2010</div></div>
+      <div class="panel-item" data-src="assets/images/work-12-(2011).jpg" data-caption="《工笔12》2011年 · 纸本矿物色"><img src="assets/images/work-12-(2011).jpg" alt="工笔12" loading="lazy"><div class="panel-caption">《工笔12》2011</div></div>
+    </div>
+  </div>
+</aside>
+
+<!-- 灯箱 -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+  <button class="lb-close" id="lbClose" aria-label="关闭灯箱">✕</button>
+  <img id="lbImg" src="" alt=""><div class="lb-caption" id="lbCaption"></div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* 视差滚动 */
+var bg = document.getElementById('paintingBg');
+window.addEventListener('scroll', function(){
+  bg.style.transform = 'translateY(' + (pageYOffset * 0.35) + 'px)';
+}, { passive: true });
+
+/* 侧边栏 */
+var trigger = document.getElementById('galleryTrigger');
+var panel   = document.getElementById('galleryPanel');
+var pClose  = document.getElementById('panelClose');
+var mask    = document.getElementById('mask');
+function openPanel(){ panel.classList.add('open'); panel.setAttribute('aria-hidden','false'); mask.classList.add('on'); document.body.style.overflow='hidden'; }
+function closePanel(){ panel.classList.remove('open'); panel.setAttribute('aria-hidden','true'); mask.classList.remove('on'); document.body.style.overflow=''; }
+trigger.addEventListener('click',function(e){ e.preventDefault(); openPanel(); });
+pClose.addEventListener('click', closePanel);
+mask.addEventListener('click', closePanel);
+
+/* 灯箱 */
+var lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCaption'),lbClose=document.getElementById('lbClose');
+function openLightbox(src,caption){ lbImg.src=src; lbImg.alt=caption; lbCap.textContent=caption; lb.classList.add('open'); lb.setAttribute('aria-hidden','false'); }
+function closeLightbox(){ lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); lbImg.src=''; }
+document.querySelectorAll('.panel-item').forEach(function(el){ el.addEventListener('click', function(){ openLightbox(el.dataset.src,el.dataset.caption); }); });
+lbClose.addEventListener('click', closeLightbox);
+lb.addEventListener('click', function(e){ if(e.target===lb) closeLightbox(); });
+document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ closePanel(); closeLightbox(); } });
+
+/* 滚动淡入 */
+var sections = document.querySelectorAll('[data-scroll]');
+function checkVis(){ sections.forEach(function(el){ var r=el.getBoundingClientRect(); if(r.top<innerHeight*.88) el.classList.add('vis'); }); }
+window.addEventListener('scroll', checkVis, {passive:true}); checkVis();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>出版著作 — 王旭工笔画</title>
+    <link href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=Noto+Serif+SC:wght@300;400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="painting-bg"></div>
+    <div class="painting-overlay"></div>
+    <div class="nav-bg"></div>
+
+    <nav class="main-nav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">王旭</a>
+            <button class="nav-toggle" id="navToggle" aria-label="菜单"><span></span><span></span><span></span></button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="nav-link">首页</a></li>
+                <li><a href="gallery.html" class="nav-link">画廊</a></li>
+                <li><a href="about.html" class="nav-link">画家简介</a></li>
+                <li><a href="exhibitions.html" class="nav-link">展览经历</a></li>
+                <li><a href="publications.html" class="nav-link active">出版著作</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section style="padding-top: calc(var(--nav-height) + var(--space-3xl)); padding-bottom: var(--space-2xl);">
+        <div class="container">
+            <div class="section-header fade-in">
+                <p class="section-eyebrow">学术成果</p>
+                <h1 class="section-title">出版著作</h1>
+                <p class="section-subtitle">技法研究 · 作品集 · 教材</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="ruyi-sep container" aria-hidden="true">
+        <div class="ruyi-sep-line"></div>
+        <div class="ruyi-sep-icon"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M0 20 Q8 12 14 20 Q20 28 26 20 Q32 12 40 20" fill="none" stroke="#4A3A2A" stroke-width="1.2"/><path d="M20 0 Q12 8 20 14 Q28 20 20 20 Q12 20 20 26 Q28 32 20 40" fill="none" stroke="#4A3A2A" stroke-width="1.2"/><circle cx="20" cy="20" r="3" fill="#B5441C" opacity="0.5"/></svg></div>
+        <div class="ruyi-sep-line"></div>
+    </div>
+
+    <section class="section">
+        <div class="container">
+
+            <!-- 出版物列表（双列卡片） -->
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-xl);max-width:900px;margin:0 auto;">
+
+                <div class="card-ruyi fade-in" style="padding:var(--space-xl);">
+                    <div style="display:flex;gap:var(--space-lg);align-items:flex-start;">
+                        <div style="width:110px;height:150px;flex-shrink:0;border:1px solid rgba(74,60,42,0.12);background:rgba(74,124,89,0.06);display:flex;align-items:center;justify-content:center;">
+                            <svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" opacity="0.3">
+                                <rect x="8" y="4" width="24" height="32" fill="none" stroke="#4A3A2A" stroke-width="1.5"/>
+                                <line x1="12" y1="12" x2="28" y2="12" stroke="#4A3A2A" stroke-width="1"/>
+                                <line x1="12" y1="18" x2="28" y2="18" stroke="#4A3A2A" stroke-width="1"/>
+                                <line x1="12" y1="24" x2="22" y2="24" stroke="#4A3A2A" stroke-width="1"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 style="font-family:var(--font-sj);font-size:1.2rem;color:var(--ink-deep);letter-spacing:0.1em;margin-bottom:var(--space-sm);">《工笔花鸟技法》</h3>
+                            <p style="font-family:var(--font-hei);font-size:0.92rem;color:var(--ink-mid);line-height:1.8;margin-bottom:var(--space-sm);">系统阐述工笔花鸟画的技法体系，从白描到渲染，从临摹到写生，配以大量步骤图解析。</p>
+                            <span style="display:inline-block;padding:2px 10px;font-family:var(--font-sj);font-size:0.82rem;color:var(--vermilion);border:1px solid rgba(181,68,28,0.3);letter-spacing:0.1em;">技法专著</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-ruyi fade-in" style="padding:var(--space-xl);">
+                    <div style="display:flex;gap:var(--space-lg);align-items:flex-start;">
+                        <div style="width:110px;height:150px;flex-shrink:0;border:1px solid rgba(74,60,42,0.12);background:rgba(74,124,89,0.06);display:flex;align-items:center;justify-content:center;">
+                            <svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" opacity="0.3">
+                                <rect x="8" y="4" width="24" height="32" fill="none" stroke="#4A3A2A" stroke-width="1.5"/>
+                                <line x1="12" y1="12" x2="28" y2="12" stroke="#4A3A2A" stroke-width="1"/>
+                                <line x1="12" y1="18" x2="28" y2="18" stroke="#4A3A2A" stroke-width="1"/>
+                                <line x1="12" y1="24" x2="22" y2="24" stroke="#4A3A2A" stroke-width="1"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 style="font-family:var(--font-sj);font-size:1.2rem;color:var(--ink-deep);letter-spacing:0.1em;margin-bottom:var(--space-sm);">《王旭工笔作品集》</h3>
+                            <p style="font-family:var(--font-hei);font-size:0.92rem;color:var(--ink-mid);line-height:1.8;margin-bottom:var(--space-sm);">收录1994年至2020年代表作品六十余幅，全面展示画家各时期艺术探索与风格演变。</p>
+                            <span style="display:inline-block;padding:2px 10px;font-family:var(--font-sj);font-size:0.82rem;color:var(--vermilion);border:1px solid rgba(181,68,28,0.3);letter-spacing:0.1em;">作品集</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-ruyi fade-in" style="padding:var(--space-xl);">
+                    <div style="display:flex;gap:var(--space-lg);align-items:flex-start;">
+                        <div style="width:110px;height:150px;flex-shrink:0;border:1px solid rgba(74,60,42,0.12);background:rgba(74,124,89,0.06);display:flex;align-items:center;justify-content:center;">
+                            <svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" opacity="0.3">
+                                <rect x="8" y="4" width="24" height="32" fill="none" stroke="#4A3A2A" stroke-width="1.5"/>
+                                <line x1="12" y1="12" x2="28" y2="12" stroke="#4A3A2A" stroke-width="1"/>
+                                <line x1="12" y1="18" x2="28" y2="18" stroke="#4A3A2A" stroke-width="1"/>
+                                <line x1="12" y1="24" x2="22" y2="24" stroke="#4A3A2A" stroke-width="1"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 style="font-family:var(--font-sj);font-size:1.2rem;color:var(--ink-deep);letter-spacing:0.1em;margin-bottom:var(--space-sm);">《中国工笔画教程》</h3>
+                            <p style="font-family:var(--font-hei);font-size:0.92rem;color:var(--ink-mid);line-height:1.8;margin-bottom:var(--space-sm);">作为河北艺术职业学院教材，系统讲解工笔画的历史、技法与创作方法，适合美术学院教学使用。</p>
+                            <span style="display:inline-block;padding:2px 10px;font-family:var(--font-sj);font-size:0.82rem;color:var(--vermilion);border:1px solid rgba(181,68,28,0.3);letter-spacing:0.1em;">教材</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-ruyi fade-in" style="padding:var(--space-xl);">
+                    <div style="display:flex;gap:var(--space-lg);align-items:flex-start;">
+                        <div style="width:110px;height:150px;flex-shrink:0;border:1px solid rgba(74,60,42,0.12);background:rgba(74,124,89,0.06);display:flex;align-items:center;justify-content:center;">
+                            <svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" opacity="0.3">
+                                <rect x="8" y="4" width="24" height="32" fill="none" stroke="#4A3A2A" stroke-width="1.5"/>
+                                <line x1="12" y1="12" x2="28" y2="12" stroke="#4A3A2A" stroke-width="1"/>
+                                <line x1="12" y1="18" x2="28" y2="18" stroke="#4A3A2A" stroke-width="1"/>
+                                <line x1="12" y1="24" x2="22" y2="24" stroke="#4A3A2A" stroke-width="1"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 style="font-family:var(--font-sj);font-size:1.2rem;color:var(--ink-deep);letter-spacing:0.1em;margin-bottom:var(--space-sm);">《宋画技法研究》</h3>
+                            <p style="font-family:var(--font-hei);font-size:0.92rem;color:var(--ink-mid);line-height:1.8;margin-bottom:var(--space-sm);">对宋代经典工笔花鸟画进行深入临摹与分析，探究宋画技法的内在规律与现代转化。</p>
+                            <span style="display:inline-block;padding:2px 10px;font-family:var(--font-sj);font-size:0.82rem;color:var(--vermilion);border:1px solid rgba(181,68,28,0.3);letter-spacing:0.1em;">学术研究</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="ruyi-sep" aria-hidden="true">
+                <div class="ruyi-sep-line" style="max-width:160px;"></div>
+            </div>
+
+            <p style="font-family:var(--font-hei);font-size:0.92rem;color:var(--ink-light);text-align:center;letter-spacing:0.05em;">
+                更多出版成果与学术论文，可通过河北艺术职业学院图书馆查阅。
+            </p>
+
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div><h3 class="footer-heading">王旭工笔画</h3><p class="footer-text">以精微之笔，写自然之意</p></div>
+                <div><h3 class="footer-heading">导航</h3><ul class="footer-links"><li><a href="index.html">首页</a></li><li><a href="gallery.html">画廊</a></li><li><a href="about.html">画家简介</a></li><li><a href="exhibitions.html">展览经历</a></li><li><a href="publications.html">出版著作</a></li></ul></div>
+                <div><h3 class="footer-heading">收藏机构</h3><p class="footer-text">外交部 · 驻泰国宋卡总领馆 · 吴冠中艺术馆 · 河北省政协文史馆 · 唐山博物馆 · 沧州博物馆</p></div>
+                <div><h3 class="footer-heading">联系方式</h3><p class="footer-text">河北艺术职业学院美术系</p></div>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2026 王旭工笔画 · All rights reserved.</p></div>
+        </div>
+    </footer>
+
+    <script>
+    (function(){
+        var toggle = document.getElementById('navToggle'), links = document.getElementById('navLinks');
+        if (toggle && links) toggle.addEventListener('click', function(){ links.classList.toggle('open'); });
+        var items = document.querySelectorAll('.fade-in');
+        function check(){ items.forEach(function(el){ if(el.getBoundingClientRect().top < innerHeight * 0.9) el.classList.add('visible'); }); }
+        window.addEventListener('scroll', check, { passive: true }); check();
+        var bg = document.querySelector('.painting-bg');
+        if (bg) window.addEventListener('scroll', function(){ bg.style.transform = 'translateY(' + (pageYOffset * 0.3) + 'px)'; }, { passive: true });
+    })();
+    </script>
+</body>
+</html>

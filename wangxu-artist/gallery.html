@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>作品展厅 — 王旭工笔花鸟</title>
+<meta name="description" content="王旭工笔花鸟画作品展厅，27件作品（2000-2026），支持时期筛选与大图预览。">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="nav-logo">王旭<small>WANG XU · GONGBI</small></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">首页</a></li>
+    <li><a href="about.html">艺术家简介</a></li>
+    <li><a href="gallery.html" class="active">作品展厅</a></li>
+    <li><a href="teaching.html">教学教研</a></li>
+    <li><a href="exhibitions.html">艺术履历</a></li>
+    <li><a href="contact.html">联系方式</a></li>
+  </ul>
+  <div class="nav-toggle" id="navToggle"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="page-hero">
+  <div class="section-eyebrow">WORKS GALLERY</div>
+  <h1 class="page-hero-title">作品展厅</h1>
+  <p class="page-hero-sub">27件工笔花鸟 &nbsp;·&nbsp; 2000—2026</p>
+</div>
+
+<div class="page-wrap">
+  <section class="section">
+    <div class="section-inner">
+      <div class="gallery-filter">
+        <button class="filter-btn active" data-filter="all">全部作品</button>
+        <button class="filter-btn" data-filter="early">早期（2000-2010）</button>
+        <button class="filter-btn" data-filter="mid">中期（2011-2018）</button>
+        <button class="filter-btn" data-filter="recent">近作（2019-2026）</button>
+      </div>
+    </div>
+
+    <div class="gallery-grid" id="galleryGrid"></div>
+
+    <div style="text-align:center;padding:var(--space-xl) 0;">
+      <p style="font-family:var(--font-song);font-size:0.82rem;color:var(--ink-faint);letter-spacing:0.3em;">
+        格物致知 · 以形写神
+      </p>
+    </div>
+  </section>
+</div>
+
+<footer style="background:var(--xuan-dark);border-top:1px solid var(--line);padding:var(--space-lg);text-align:center;">
+  <div style="font-family:var(--font-song);font-size:0.82rem;letter-spacing:0.25em;color:var(--ink-faint);margin-bottom:0.8rem;">王旭 · 工笔花鸟</div>
+  <nav style="display:flex;gap:2rem;justify-content:center;margin-bottom:1.2rem;flex-wrap:wrap;">
+    <a href="about.html" style="font-size:0.78rem;letter-spacing:0.12em;color:var(--ink-faint);">简介</a>
+    <a href="gallery.html" style="font-size:0.78rem;letter-spacing:0.12em;color:var(--ink-faint);">作品</a>
+    <a href="teaching.html" style="font-size:0.78rem;letter-spacing:0.12em;color:var(--ink-faint);">教学</a>
+    <a href="exhibitions.html" style="font-size:0.78rem;letter-spacing:0.12em;color:var(--ink-faint);">履历</a>
+    <a href="contact.html" style="font-size:0.78rem;letter-spacing:0.12em;color:var(--ink-faint);">联系</a>
+  </nav>
+  <div style="font-size:0.7rem;letter-spacing:0.1em;color:var(--ink-faint);">河北艺术职业学院 · 王旭工笔花鸟画工作室 &nbsp;|&nbsp; © 2026</div>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-close" id="lbClose">✕</div>
+  <div class="lightbox-nav lightbox-prev" id="lbPrev">‹</div>
+  <div class="lightbox-inner">
+    <img class="lightbox-img" id="lbImg" src="" alt="">
+    <div class="lightbox-info">
+      <h3 id="lbTitle"></h3>
+      <p id="lbMeta"></p>
+    </div>
+  </div>
+  <div class="lightbox-nav lightbox-next" id="lbNext">›</div>
+</div>
+
+<script>
+var works = [
+  {src:'assets/images/work-01-(2000).jpg',title:'工笔花鸟·一',year:'2000',medium:'绢本设色',period:'early'},
+  {src:'assets/images/work-02-(2001).jpg',title:'工笔花鸟·二',year:'2001',medium:'绢本设色',period:'early'},
+  {src:'assets/images/work-03-(2002).jpg',title:'工笔花鸟·三',year:'2002',medium:'绢本设色',period:'early'},
+  {src:'assets/images/work-04-(2003).jpg',title:'工笔花鸟·四',year:'2003',medium:'绢本设色',period:'early'},
+  {src:'assets/images/work-05-(2004).jpg',title:'工笔花鸟·五',year:'2004',medium:'绢本设色',period:'early'},
+  {src:'assets/images/work-06-(2005).jpg',title:'工笔花鸟·六',year:'2005',medium:'绢本设色',period:'early'},
+  {src:'assets/images/work-07-(2006).jpg',title:'工笔花鸟·七',year:'2006',medium:'绢本设色',period:'early'},
+  {src:'assets/images/work-08-(2007).jpg',title:'工笔花鸟·八',year:'2007',medium:'绢本设色',period:'early'},
+  {src:'assets/images/work-09-(2008).jpg',title:'工笔花鸟·九',year:'2008',medium:'绢本设色',period:'early'},
+  {src:'assets/images/work-10-(2009).jpg',title:'工笔花鸟·十',year:'2009',medium:'绢本设色',period:'early'},
+  {src:'assets/images/work-11-(2010).jpg',title:'工笔花鸟·十一',year:'2010',medium:'绢本设色',period:'early'},
+  {src:'assets/images/work-12-(2011).jpg',title:'工笔花鸟·十二',year:'2011',medium:'绢本设色',period:'mid'},
+  {src:'assets/images/work-13-(2012).jpg',title:'工笔花鸟·十三',year:'2012',medium:'绢本设色',period:'mid'},
+  {src:'assets/images/work-14-(2013).jpg',title:'工笔花鸟·十四',year:'2013',medium:'绢本设色',period:'mid'},
+  {src:'assets/images/work-15-(2014).jpg',title:'工笔花鸟·十五',year:'2014',medium:'绢本设色',period:'mid'},
+  {src:'assets/images/work-16-(2015).jpg',title:'工笔花鸟·十六',year:'2015',medium:'绢本设色',period:'mid'},
+  {src:'assets/images/work-17-(2016).jpg',title:'工笔花鸟·十七',year:'2016',medium:'绢本设色',period:'mid'},
+  {src:'assets/images/work-18-(2017).jpg',title:'工笔花鸟·十八',year:'2017',medium:'绢本设色',period:'mid'},
+  {src:'assets/images/work-19-(2018).jpg',title:'工笔花鸟·十九',year:'2018',medium:'绢本设色',period:'mid'},
+  {src:'assets/images/work-20-(2019).jpg',title:'工笔花鸟·二十',year:'2019',medium:'绢本设色',period:'recent'},
+  {src:'assets/images/work-21-(2020).jpg',title:'工笔花鸟·廿一',year:'2020',medium:'绢本设色',period:'recent'},
+  {src:'assets/images/work-22-(2021).jpg',title:'工笔花鸟·廿二',year:'2021',medium:'绢本设色',period:'recent'},
+  {src:'assets/images/work-23-(2022).jpg',title:'工笔花鸟·廿三',year:'2022',medium:'绢本设色',period:'recent'},
+  {src:'assets/images/work-24-(2023).jpg',title:'工笔花鸟·廿四',year:'2023',medium:'绢本设色',period:'recent'},
+  {src:'assets/images/work-25-(2024).jpg',title:'工笔花鸟·廿五',year:'2024',medium:'绢本设色',period:'recent'},
+  {src:'assets/images/work-26-(2025).jpg',title:'工笔花鸟·廿六',year:'2025',medium:'绢本设色',period:'recent'},
+  {src:'assets/images/work-27-(2026).jpg',title:'工笔花鸟·廿七',year:'2026',medium:'绢本设色',period:'recent'}
+];
+
+var visibleWorks = works.slice();
+var curIdx = 0;
+
+function renderGallery(list){
+  var g = document.getElementById('galleryGrid');
+  g.innerHTML = '';
+  list.forEach(function(w){
+    var origIdx = works.indexOf(w);
+    g.innerHTML += '<div class="gallery-item" data-idx="'+origIdx+'">'
+      +'<div class="gallery-item-img">'
+      +'<img src="'+w.src+'" alt="'+w.title+'" loading="lazy">'
+      +'<div class="gallery-item-overlay"><div class="gallery-item-title">'+w.title+'</div></div>'
+      +'</div>'
+      +'<div class="gallery-item-cap">'+w.year+' &nbsp;·&nbsp; '+w.medium+'</div>'
+      +'</div>';
+  });
+}
+
+document.querySelectorAll('.filter-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('.filter-btn').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    var f = btn.dataset.filter;
+    visibleWorks = f === 'all' ? works : works.filter(function(w){ return w.period === f; });
+    renderGallery(visibleWorks);
+  });
+});
+
+renderGallery(works);
+
+document.getElementById('navToggle').addEventListener('click', function(){
+  document.getElementById('navLinks').classList.toggle('open');
+});
+
+var lb = document.getElementById('lightbox');
+var lbImg = document.getElementById('lbImg');
+var lbTitle = document.getElementById('lbTitle');
+var lbMeta = document.getElementById('lbMeta');
+
+function openLightbox(idx){
+  curIdx = idx;
+  var w = works[idx];
+  lbImg.src = w.src; lbTitle.textContent = w.title;
+  lbMeta.textContent = w.year+'年　'+w.medium;
+  lb.classList.add('open'); document.body.style.overflow='hidden';
+}
+function closeLightbox(){ lb.classList.remove('open'); document.body.style.overflow=''; }
+document.getElementById('lbClose').addEventListener('click', closeLightbox);
+lb.addEventListener('click', function(e){ if(e.target===lb) closeLightbox(); });
+document.getElementById('lbPrev').addEventListener('click', function(){
+  openLightbox((curIdx-1+works.length)%works.length);
+});
+document.getElementById('lbNext').addEventListener('click', function(){
+  openLightbox((curIdx+1)%works.length);
+});
+document.addEventListener('keydown', function(e){
+  if(!lb.classList.contains('open')) return;
+  if(e.key==='Escape') closeLightbox();
+  if(e.key==='ArrowLeft') openLightbox((curIdx-1+works.length)%works.length);
+  if(e.key==='ArrowRight') openLightbox((curIdx+1)%works.length);
+});
+document.getElementById('galleryGrid').addEventListener('click', function(e){
+  var item = e.target.closest('[data-idx]');
+  if(item) openLightbox(+item.dataset.idx);
+});
+</script>
+</body>
+</html>

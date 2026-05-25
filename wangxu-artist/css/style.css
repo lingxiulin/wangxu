@@ -1,0 +1,341 @@
+/* ========================================
+   王旭工笔花鸟 — 米白绢本风格 v5
+   参考：CGTN The Song Painted 宋代美学
+   ======================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500&display=swap');
+
+:root {
+  --xuan: #FAF8F5;
+  --xuan-dark: #F0EDE7;
+  --xuan-mid: #E8E3DA;
+  --ink: #2C2C2C;
+  --ink-light: #5A5A5A;
+  --ink-faint: #9A9A9A;
+  --zhu: #C45C48;
+  --qing: #5A8A7F;
+  --qing-light: #7AA89D;
+  --line: rgba(44,44,44,0.07);
+  --line-mid: rgba(44,44,44,0.14);
+  --font-song: 'Noto Serif SC', 'SimSun', serif;
+  --font-hei: 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.8rem;
+  --space-lg: 3rem;
+  --space-xl: 5rem;
+  --trans: 0.25s ease;
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font-hei);
+  font-size:15px;
+  line-height:1.85;
+  color:var(--ink);
+  background:var(--xuan) url('../assets/images/bg-artist.jpg') center center / cover no-repeat fixed;
+  letter-spacing:0.03em;
+  position:relative;
+}
+a{color:inherit;text-decoration:none;}
+img{max-width:100%;display:block;}
+ul{list-style:none;}
+
+/* 绢丝纹理 + 半透明米白遮罩（覆盖背景图） */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    /* 半透明绢白遮罩 */
+    rgba(250,248,245,0.82),
+    /* 绢丝纹理 */
+    repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(139,115,85,0.025) 3px,rgba(139,115,85,0.025) 4px),
+    repeating-linear-gradient(90deg,transparent,transparent 3px,rgba(139,115,85,0.025) 3px,rgba(139,115,85,0.025) 4px);
+}
+
+/* ========== 导航 ========== */
+.site-nav{
+  position:sticky;top:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 var(--space-lg);height:62px;
+  background:rgba(250,248,245,0.96);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+  box-shadow:0 1px 8px rgba(0,0,0,0.04);
+}
+.nav-logo{
+  font-family:var(--font-song);font-size:1.25rem;font-weight:500;
+  letter-spacing:0.28em;color:var(--ink);
+}
+.nav-logo small{
+  display:block;font-family:var(--font-hei);font-size:0.58rem;
+  letter-spacing:0.12em;color:var(--ink-faint);margin-top:0.15rem;
+}
+.nav-links{display:flex;gap:2.5rem;}
+.nav-links a{
+  font-family:var(--font-song);font-size:0.85rem;letter-spacing:0.14em;
+  color:var(--ink-light);padding:0.3rem 0;
+  border-bottom:1px solid transparent;
+  transition:all var(--trans);
+}
+.nav-links a:hover,.nav-links a.active{color:var(--ink);border-bottom-color:var(--qing);}
+.nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;}
+.nav-toggle span{width:22px;height:1.5px;background:var(--ink);transition:var(--trans);}
+@media(max-width:900px){
+  .nav-links{
+    position:fixed;top:62px;left:0;right:0;flex-direction:column;
+    background:var(--xuan);padding:var(--space-sm) var(--space-md);
+    gap:0;border-bottom:1px solid var(--line);
+    transform:translateY(-100%);opacity:0;pointer-events:none;
+    transition:all var(--trans);
+  }
+  .nav-links.open{transform:translateY(0);opacity:1;pointer-events:auto;}
+  .nav-links li{border-bottom:1px solid var(--line);}
+  .nav-links a{display:block;padding:0.9rem 0;}
+  .nav-toggle{display:flex;}
+}
+
+/* ========== 页面通用 ========== */
+.page-wrap{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:0 var(--space-lg);background:rgba(250,248,245,0.88);min-height:100vh;}
+.section{padding:var(--space-xl) 0;}
+.section-inner{max-width:900px;margin:0 auto;}
+.text-center{text-align:center;}
+
+/* 章节标题 */
+.section-header{text-align:center;margin-bottom:var(--space-lg);}
+.section-header.text-left{text-align:left;}
+.section-eyebrow{
+  font-family:var(--font-hei);font-size:0.68rem;letter-spacing:0.5em;
+  color:var(--qing);text-transform:uppercase;margin-bottom:0.8rem;
+}
+.section-title{
+  font-family:var(--font-song);font-size:clamp(1.4rem,3vw,2rem);
+  font-weight:400;letter-spacing:0.28em;color:var(--ink);margin-bottom:0.8rem;
+}
+.section-subtitle{
+  font-size:0.88rem;line-height:2;color:var(--ink-light);max-width:620px;
+  margin:0 auto;
+}
+
+/* ========== 页面Hero区 ========== */
+.page-hero{
+  position:relative;padding:var(--space-xl) var(--space-lg);
+  text-align:center;
+  border-bottom:1px solid var(--line);
+  overflow:hidden;
+  background:linear-gradient(to bottom,var(--xuan-dark),var(--xuan));
+}
+/* 背景作品图（低透明度） */
+.page-hero::before{
+  content:'';position:absolute;inset:0;
+  background:url('../assets/images/work-25-(2024).jpg') center 35%/55% auto no-repeat;
+  opacity:0.18;filter:saturate(0.7) brightness(1.1);
+}
+.page-hero > *{position:relative;z-index:1;}
+.page-hero-title{
+  font-family:var(--font-song);font-size:clamp(1.8rem,4vw,2.8rem);
+  font-weight:400;letter-spacing:0.35em;color:var(--ink);margin-bottom:0.6rem;
+}
+.page-hero-sub{
+  font-size:0.82rem;letter-spacing:0.2em;color:var(--ink-faint);
+}
+
+/* ========== 精选作品 ========== */
+.featured-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;
+}
+@media(max-width:768px){
+  .featured-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:480px){
+  .featured-grid{grid-template-columns:1fr;}
+}
+
+.work-card{
+  cursor:pointer;
+  background:var(--xuan-dark);
+  overflow:hidden;
+  border:1px solid var(--line);
+  transition:box-shadow var(--trans),border-color var(--trans);
+}
+.work-card:hover{
+  box-shadow:0 4px 24px rgba(0,0,0,0.08);
+  border-color:var(--line-mid);
+}
+.work-card-img{
+  width:100%;
+  aspect-ratio:3/4;
+  overflow:hidden;
+  background:var(--xuan-mid);
+}
+.work-card-img img{
+  width:100%;height:100%;object-fit:contain;
+  transition:transform 0.4s ease;
+}
+.work-card:hover .work-card-img img{transform:scale(1.03);}
+.work-card-info{padding:1rem 1rem 1.2rem;}
+.work-card-title{
+  font-family:var(--font-song);font-size:0.95rem;
+  letter-spacing:0.15em;color:var(--ink);margin-bottom:0.3rem;
+}
+.work-card-meta{font-size:0.75rem;letter-spacing:0.1em;color:var(--ink-faint);}
+
+/* ========== 画廊 ========== */
+.gallery-filter{
+  display:flex;gap:1.5rem;flex-wrap:wrap;
+  margin-bottom:var(--space-lg);justify-content:center;
+}
+.filter-btn{
+  font-family:var(--font-song);font-size:0.82rem;letter-spacing:0.18em;
+  color:var(--ink-light);background:none;border:none;
+  cursor:pointer;padding:0.4rem 0;
+  border-bottom:1px solid transparent;
+  transition:all var(--trans);
+}
+.filter-btn:hover,.filter-btn.active{color:var(--ink);border-bottom-color:var(--qing);}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:1.2rem;
+}
+@media(max-width:900px){.gallery-grid{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:640px){.gallery-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:400px){.gallery-grid{grid-template-columns:1fr;}}
+
+.gallery-item{background:var(--xuan-dark);overflow:hidden;border:1px solid var(--line);cursor:pointer;transition:all var(--trans);}
+.gallery-item:hover{box-shadow:0 4px 20px rgba(0,0,0,0.07);border-color:var(--line-mid);}
+.gallery-item-img{width:100%;aspect-ratio:3/4;overflow:hidden;background:var(--xuan-mid);position:relative;}
+.gallery-item-img img{width:100%;height:100%;object-fit:contain;transition:transform 0.4s ease;}
+.gallery-item:hover .gallery-item-img img{transform:scale(1.04);}
+.gallery-item-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(44,44,44,0.4),transparent 60%);
+  display:flex;align-items:flex-end;padding:1rem;
+  opacity:0;transition:opacity var(--trans);
+}
+.gallery-item:hover .gallery-item-overlay{opacity:1;}
+.gallery-item-title{font-family:var(--font-song);font-size:0.85rem;letter-spacing:0.15em;color:#fff;}
+.gallery-item-cap{padding:0.7rem 0.9rem;font-size:0.72rem;letter-spacing:0.08em;color:var(--ink-faint);}
+
+/* ========== 灯箱 ========== */
+.lightbox{
+  position:fixed;inset:0;z-index:1000;
+  background:rgba(20,18,16,0.92);
+  display:none;align-items:center;justify-content:center;
+  opacity:0;transition:opacity var(--trans);
+}
+.lightbox.open{display:flex;opacity:1;}
+.lightbox-close{
+  position:absolute;top:1.5rem;right:1.5rem;
+  width:36px;height:36px;display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,0.1);border-radius:50%;cursor:pointer;
+  font-size:1.1rem;color:#fff;transition:background var(--trans);
+}
+.lightbox-close:hover{background:rgba(255,255,255,0.2);}
+.lightbox-nav{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:44px;height:44px;display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,0.08);border-radius:50%;cursor:pointer;
+  font-size:1.4rem;color:#fff;transition:background var(--trans);
+  user-select:none;
+}
+.lightbox-nav:hover{background:rgba(255,255,255,0.18);}
+.lightbox-prev{left:1.5rem;}
+.lightbox-next{right:1.5rem;}
+.lightbox-inner{max-width:90vw;max-height:85vh;display:flex;flex-direction:column;align-items:center;}
+.lightbox-img{max-width:100%;max-height:72vh;object-fit:contain;}
+.lightbox-info{text-align:center;margin-top:1.2rem;}
+.lightbox-info h3{font-family:var(--font-song);font-size:1.1rem;letter-spacing:0.2em;color:#fff;margin-bottom:0.4rem;}
+.lightbox-info p{font-size:0.82rem;letter-spacing:0.12em;color:rgba(255,255,255,0.6);}
+
+/* ========== 关于画家 ========== */
+.about-grid{
+  display:grid;grid-template-columns:1fr 2fr;gap:var(--space-xl);
+  align-items:start;
+}
+@media(max-width:768px){.about-grid{grid-template-columns:1fr;}}
+
+.about-portrait{position:sticky;top:80px;}
+.about-portrait-img{
+  width:100%;aspect-ratio:3/4;overflow:hidden;
+  background:var(--xuan-mid);border:1px solid var(--line);
+}
+.about-portrait-img img{width:100%;height:100%;object-fit:cover;object-position:top center;}
+.about-portrait-cap{
+  margin-top:0.8rem;
+  font-family:var(--font-song);font-size:0.9rem;letter-spacing:0.2em;
+  color:var(--ink);text-align:center;
+}
+.about-highlights{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:0.8rem;
+  margin-top:1.5rem;
+}
+.highlight-item{
+  text-align:center;padding:1rem 0.5rem;
+  background:var(--xuan-dark);border:1px solid var(--line);
+}
+.highlight-num{
+  font-family:var(--font-song);font-size:1.4rem;letter-spacing:0.05em;
+  color:var(--qing);margin-bottom:0.2rem;
+}
+.highlight-label{
+  font-size:0.7rem;letter-spacing:0.2em;color:var(--ink-faint);
+}
+
+.about-text p{
+  font-size:0.95rem;line-height:2.1;color:var(--ink-light);
+  margin-bottom:1.2em;text-indent:2em;
+}
+
+/* ========== 教学卡片 ========== */
+.teaching-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-md);
+}
+@media(max-width:640px){.teaching-grid{grid-template-columns:1fr;}}
+.teaching-card{
+  padding:var(--space-md);
+  background:var(--xuan-dark);border:1px solid var(--line);
+}
+.teaching-card h3{
+  font-family:var(--font-song);font-size:1rem;letter-spacing:0.18em;
+  color:var(--ink);margin-bottom:0.7rem;
+}
+.teaching-card p{font-size:0.88rem;line-height:1.95;color:var(--ink-light);}
+
+/* ========== 时间线 ========== */
+.timeline{position:relative;padding-left:2rem;}
+.timeline::before{
+  content:'';position:absolute;left:0;top:0.6rem;bottom:0.6rem;
+  width:1px;background:var(--line-mid);
+}
+.timeline-item{position:relative;padding-bottom:1.8rem;}
+.timeline-item:last-child{padding-bottom:0;}
+.timeline-dot{
+  position:absolute;left:-2rem;top:0.5rem;
+  width:5px;height:5px;border-radius:50%;
+  background:var(--qing);transform:translateX(-2px);
+}
+.timeline-year{
+  font-size:0.72rem;letter-spacing:0.15em;color:var(--qing);margin-bottom:0.25rem;
+}
+.timeline-title{
+  font-family:var(--font-song);font-size:0.95rem;letter-spacing:0.12em;
+  color:var(--ink);margin-bottom:0.35rem;
+}
+.timeline-desc{font-size:0.85rem;line-height:1.9;color:var(--ink-light);}
+
+/* ========== 联系 ========== */
+.contact-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:var(--space-xl);
+  align-items:start;
+}
+@media(max-width:768px){.contact-grid{grid-template-columns:1fr;}}
+.contact-item{display:flex;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line);}
+.contact-item:first-of-type{border-top:1px solid var(--line);}
+.contact-icon{
+  width:20px;height:20px;flex-shrink:0;color:var(--qing);margin-top:0.15rem;
+}
+.contact-label{font-size:0.72rem;letter-spacing:0.2em;color:var(--ink-faint);margin-bottom:0.2rem;}
+.contact-value{font-size:0.9rem;letter-spacing:0.05em;color:var(--ink);}

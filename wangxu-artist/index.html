@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>王旭 — 工笔花鸟 · 河北艺术职业学院</title>
+<meta name="description" content="王旭，河北艺术职业学院教授，专攻宋代工笔花鸟画，多次入选全国美术展览。">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="nav-logo">王旭<small>WANG XU · GONGBI</small></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html" class="active">首页</a></li>
+    <li><a href="about.html">艺术家简介</a></li>
+    <li><a href="gallery.html">作品展厅</a></li>
+    <li><a href="teaching.html">教学教研</a></li>
+    <li><a href="exhibitions.html">艺术履历</a></li>
+    <li><a href="contact.html">联系方式</a></li>
+  </ul>
+  <div class="nav-toggle" id="navToggle"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- 画家信息区 -->
+<div style="width:100%; border-bottom:1px solid var(--line); padding:5rem 0;">
+  <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 2fr;gap:4rem;align-items:center;padding:0 3rem;">
+    <!-- 左侧：画家照片 -->
+    <div style="display:flex;justify-content:center;">
+      <img
+        src="https://q7.itc.cn/q_70/images03/20250508/ae063f133e36492e9da47414c6c19c04.jpeg"
+        alt="王旭"
+        style="width:220px;height:280px;object-fit:cover;object-position:top center;border:1px solid var(--line);"
+        onerror="this.src='assets/images/work-05-(2004).jpg'"
+      >
+    </div>
+    <!-- 右侧：画家信息 -->
+    <div>
+      <div style="font-family:var(--font-hei);font-size:0.65rem;letter-spacing:0.5em;color:var(--qing);text-transform:uppercase;margin-bottom:1.5rem;">
+        GONGBI PAINTING · WANG XU
+      </div>
+      <h1 style="font-family:var(--font-song);font-size:clamp(2rem,4vw,3rem);font-weight:400;letter-spacing:0.3em;color:var(--ink);margin-bottom:1.2rem;line-height:1.3;">
+        王旭
+      </h1>
+      <p style="font-size:0.92rem;line-height:2.2;color:var(--ink-light);margin-bottom:1.5rem;letter-spacing:0.05em;">
+        河北艺术职业学院教授<br>
+        专攻宋代工笔花鸟画<br>
+        多次入选全国美术展览
+      </p>
+      <div style="display:flex;gap:2rem;margin-bottom:2rem;">
+        <div style="text-align:center;">
+          <div style="font-family:var(--font-song);font-size:1.6rem;color:var(--qing);">27</div>
+          <div style="font-size:0.65rem;letter-spacing:0.2em;color:var(--ink-faint);margin-top:0.2rem;">代表作品</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-family:var(--font-song);font-size:1.6rem;color:var(--qing);">9+</div>
+          <div style="font-size:0.65rem;letter-spacing:0.2em;color:var(--ink-faint);margin-top:0.2rem;">国展入选</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-family:var(--font-song);font-size:1.6rem;color:var(--qing);">30+</div>
+          <div style="font-size:0.65rem;letter-spacing:0.2em;color:var(--ink-faint);margin-top:0.2rem;">教学年资</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:1.5rem;flex-wrap:wrap;">
+        <a href="gallery.html" style="font-family:var(--font-song);font-size:0.82rem;letter-spacing:0.2em;color:var(--xuan);background:var(--qing);padding:0.6rem 1.8rem;">
+          欣赏作品
+        </a>
+        <a href="about.html" style="font-family:var(--font-song);font-size:0.82rem;letter-spacing:0.2em;color:var(--ink);border:1px solid var(--line-mid);padding:0.6rem 1.8rem;">
+          画家简介
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+@media(max-width:768px){
+  div[style*="grid-template-columns:1fr 2fr"] {
+    grid-template-columns:1fr !important;
+    gap:2rem !important;
+  }
+}
+</style>
+
+<!-- 响应式：移动端堆叠 -->
+<style>
+@media(max-width:768px){
+  div[style*="grid-template-columns:1fr 1fr"] {
+    grid-template-columns:1fr !important;
+  }
+  div[style*="padding:3rem 4rem"] {
+    padding:2rem 1.5rem !important;
+  }
+}
+</style>
+
+<div class="page-wrap">
+
+  <!-- 精选作品 -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-eyebrow">SELECTED WORKS</div>
+      <h2 class="section-title">精选作品</h2>
+    </div>
+    <div class="featured-grid" id="featuredGrid"></div>
+    <div style="text-align:center;margin-top:var(--space-lg);">
+      <a href="gallery.html" style="font-family:var(--font-song);font-size:0.85rem;letter-spacing:0.22em;color:var(--qing);border-bottom:1px solid rgba(90,138,127,0.3);padding-bottom:2px;">
+        观览全部作品 →
+      </a>
+    </div>
+  </section>
+
+  <div style="border-top:1px solid var(--line);margin:0 auto;max-width:600px;"></div>
+
+  <!-- 画家简介 -->
+  <section class="section" style="display:grid;grid-template-columns:1fr 2fr;gap:var(--space-xl);align-items:center;">
+    <div>
+      <img
+        src="https://q7.itc.cn/q_70/images03/20250508/ae063f133e36492e9da47414c6c19c04.jpeg"
+        alt="王旭"
+        style="width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top center;background:var(--xuan-mid);"
+        onerror="this.src='assets/images/work-05-(2004).jpg'"
+      >
+    </div>
+    <div>
+      <div class="section-header" style="text-align:left;margin-bottom:var(--space-md);">
+        <div class="section-eyebrow">ABOUT THE ARTIST</div>
+        <h2 class="section-title">画家王旭</h2>
+      </div>
+      <p style="font-size:0.95rem;line-height:2.2;color:var(--ink-light);margin-bottom:1.2em;text-indent:2em;">
+        王旭，1970年生，河北唐山人，1994年毕业于河北师范大学美术系国画专业。现为河北艺术职业学院美术系教授，中国艺术职业教育学会美育工作委员会委员，北京工笔重彩画会会员，河北省美术研究所研究员。
+      </p>
+      <p style="font-size:0.95rem;line-height:2.2;color:var(--ink-light);margin-bottom:1.5em;text-indent:2em;">
+        其作品以宋代院体工笔花鸟为根基，注重"格物致知"的写生精神，多层晕染追求色彩温润雅正，屡次入选全国美术展览及省级重要展事，在工笔花鸟画领域具有较高专业声誉与学术影响。
+      </p>
+      <a href="about.html" style="font-family:var(--font-song);font-size:0.85rem;letter-spacing:0.2em;color:var(--qing);border-bottom:1px solid rgba(90,138,127,0.3);padding-bottom:2px;">
+        了解更多 →
+      </a>
+    </div>
+  </section>
+
+  <div style="border-top:1px solid var(--line);margin:0 auto;max-width:600px;"></div>
+
+  <!-- 近期动态 -->
+  <section class="section">
+    <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:var(--space-xl);align-items:start;">
+      <div>
+        <div class="section-header" style="text-align:left;margin-bottom:var(--space-md);">
+          <div class="section-eyebrow">NEWS & EXHIBITIONS</div>
+          <h2 class="section-title">近期动态</h2>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">2025.05</div>
+            <div class="timeline-title">细致入微却画出辽阔的大境界</div>
+            <div class="timeline-desc">搜狐新闻深度报道，解析王旭工笔花鸟画创作理念与艺术成就。</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">2025.01</div>
+            <div class="timeline-title">河北省工笔画学会迎新春首届精品展</div>
+            <div class="timeline-desc">网易艺术频道报道，入选展出。</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">2023.06</div>
+            <div class="timeline-title">中国当代工笔画家助力乡村振兴采风</div>
+            <div class="timeline-desc">腾讯新闻报道，赴河北乡村采风写生。</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">2021</div>
+            <div class="timeline-title">中马工笔画艺术讲座与对话</div>
+            <div class="timeline-desc">受吉隆坡中国文化中心邀请，与马来西亚艺术学院联合主讲。</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <img
+          src="assets/images/work-20-(2019).jpg"
+          alt="代表作品"
+          style="width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--xuan-mid);"
+        >
+        <p style="margin-top:0.8rem;font-size:0.72rem;letter-spacing:0.15em;color:var(--ink-faint);text-align:center;">
+          代表作品 · 精选
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div style="border-top:1px solid var(--line);margin:0 auto;max-width:600px;"></div>
+
+  <!-- 网络资源 -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-eyebrow">ONLINE RESOURCES</div>
+      <h2 class="section-title">网络资源</h2>
+      <p class="section-subtitle">点击访问王旭老师在各官方平台及媒体报道中的相关信息。</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;">
+      <a href="https://www.sohu.com/a/892996714_121124794" target="_blank" class="work-card" style="padding:1.5rem;display:block;">
+        <div style="font-size:0.65rem;letter-spacing:0.4em;color:var(--qing);margin-bottom:0.8rem;">媒体报道 · 2025</div>
+        <div style="font-family:var(--font-song);font-size:0.95rem;letter-spacing:0.1em;color:var(--ink);margin-bottom:0.6rem;">搜狐 · 细致入微却画出辽阔大境界</div>
+        <div style="font-size:0.8rem;line-height:1.85;color:var(--ink-light);">搜狐新闻深度报道，解析王旭工笔花鸟画创作理念与艺术成就，含9次国展、出版、收藏等完整履历。</div>
+      </a>
+      <a href="https://www.hebart.com/msx/info/1005/1229.htm" target="_blank" class="work-card" style="padding:1.5rem;display:block;">
+        <div style="font-size:0.65rem;letter-spacing:0.4em;color:var(--qing);margin-bottom:0.8rem;">官方师资</div>
+        <div style="font-family:var(--font-song);font-size:0.95rem;letter-spacing:0.1em;color:var(--ink);margin-bottom:0.6rem;">河北艺术职业学院 · 美术系</div>
+        <div style="font-size:0.8rem;line-height:1.85;color:var(--ink-light);">美术系师资队伍页面，包含王旭老师基本信息、毕业院校、会员身份与研究方向介绍。</div>
+      </a>
+      <a href="https://www.hebart.edu.cn/zsw/info/1022/1602_1.htm" target="_blank" class="work-card" style="padding:1.5rem;display:block;">
+        <div style="font-size:0.65rem;letter-spacing:0.4em;color:var(--qing);margin-bottom:0.8rem;">招生信息</div>
+        <div style="font-family:var(--font-song);font-size:0.95rem;letter-spacing:0.1em;color:var(--ink);margin-bottom:0.6rem;">学院招生网 · 美术教育教师介绍</div>
+        <div style="font-size:0.8rem;line-height:1.85;color:var(--ink-light);">河北艺术职业学院招生官方网站教师介绍页面，含详细学术背景与协会职务。</div>
+      </a>
+      <a href="https://www.xinjiapo.news/news/180144" target="_blank" class="work-card" style="padding:1.5rem;display:block;">
+        <div style="font-size:0.65rem;letter-spacing:0.4em;color:var(--qing);margin-bottom:0.8rem;">海外媒体 · 2021</div>
+        <div style="font-family:var(--font-song);font-size:0.95rem;letter-spacing:0.1em;color:var(--ink);margin-bottom:0.6rem;">新加坡 · 他把花和鸟打理得出类拔萃</div>
+        <div style="font-size:0.8rem;line-height:1.85;color:var(--ink-light);">新加坡媒体报道搜狐转载，介绍王旭工笔花鸟画创作风格与代表作品。</div>
+      </a>
+      <a href="https://www.cice.org.cn/portal/site/zongzhan/mobile/content.jsp?rowId=6ae1582891d84d169db61915df6674e2" target="_blank" class="work-card" style="padding:1.5rem;display:block;">
+        <div style="font-size:0.65rem;letter-spacing:0.4em;color:var(--qing);margin-bottom:0.8rem;">国际交流 · 2021</div>
+        <div style="font-family:var(--font-song);font-size:0.95rem;letter-spacing:0.1em;color:var(--ink);margin-bottom:0.6rem;">中马工笔画艺术讲座与对话</div>
+        <div style="font-size:0.8rem;line-height:1.85;color:var(--ink-light);">吉隆坡中国文化中心联合河北艺术职业学院、马来西亚艺术学院共同推出，王旭担任主讲教师。</div>
+      </a>
+      <a href="https://www.163.com/dy/article/JMTA7PIJ05561MWJ.html" target="_blank" class="work-card" style="padding:1.5rem;display:block;">
+        <div style="font-size:0.65rem;letter-spacing:0.4em;color:var(--qing);margin-bottom:0.8rem;">行业媒体 · 2025</div>
+        <div style="font-family:var(--font-song);font-size:0.95rem;letter-spacing:0.1em;color:var(--ink);margin-bottom:0.6rem;">网易 · 河北省工笔画学会迎新春首届精品展</div>
+        <div style="font-size:0.8rem;line-height:1.85;color:var(--ink-light);">网易艺术频道2025年1月报道，王旭作品参选展出。</div>
+      </a>
+      <a href="https://news.qq.com/rain/a/20230629A05UX000" target="_blank" class="work-card" style="padding:1.5rem;display:block;">
+        <div style="font-size:0.65rem;letter-spacing:0.4em;color:var(--qing);margin-bottom:0.8rem;">媒体报道 · 2023</div>
+        <div style="font-family:var(--font-song);font-size:0.95rem;letter-spacing:0.1em;color:var(--ink);margin-bottom:0.6rem;">腾讯新闻 · 中国当代工笔画家共聚河北</div>
+        <div style="font-size:0.8rem;line-height:1.85;color:var(--ink-light);">2023年6月"这么近、那么美、周末到河北"中国当代工笔画家助力乡村振兴采风写生活动报道。</div>
+      </a>
+      <a href="https://www.hebart.edu.cn/info/1003/1881.htm" target="_blank" class="work-card" style="padding:1.5rem;display:block;">
+        <div style="font-size:0.65rem;letter-spacing:0.4em;color:var(--qing);margin-bottom:0.8rem;">学院活动 · 2014</div>
+        <div style="font-family:var(--font-song);font-size:0.95rem;letter-spacing:0.1em;color:var(--ink);margin-bottom:0.6rem;">河北文化宝岛行 · 赴台湾交流</div>
+        <div style="font-size:0.8rem;line-height:1.85;color:var(--ink-light);">2014年王旭老师参加"河北文化宝岛行"赴台湾交流活动，圆满完成艺术交流任务。</div>
+      </a>
+      <a href="https://www.sohu.com/a/492923573_121124707" target="_blank" class="work-card" style="padding:1.5rem;display:block;">
+        <div style="font-size:0.65rem;letter-spacing:0.4em;color:var(--qing);margin-bottom:0.8rem;">媒体报道 · 2021</div>
+        <div style="font-family:var(--font-song);font-size:0.95rem;letter-spacing:0.1em;color:var(--ink);margin-bottom:0.6rem;">搜狐 · 他把花和鸟打理得出类拔萃</div>
+        <div style="font-size:0.8rem;line-height:1.85;color:var(--ink-light);">搜狐国画天地专栏2021年报道，介绍王旭工笔花鸟画创作风格与代表作品。</div>
+      </a>
+    </div>
+  </section>
+
+</div>
+
+<!-- 页脚 -->
+<footer style="background:var(--xuan-dark);border-top:1px solid var(--line);padding:var(--space-lg);text-align:center;">
+  <div style="font-family:var(--font-song);font-size:0.82rem;letter-spacing:0.25em;color:var(--ink-faint);margin-bottom:0.8rem;">
+    王旭 · 工笔花鸟
+  </div>
+  <nav style="display:flex;gap:2rem;justify-content:center;margin-bottom:1.2rem;flex-wrap:wrap;">
+    <a href="about.html" style="font-size:0.78rem;letter-spacing:0.12em;color:var(--ink-faint);">简介</a>
+    <a href="gallery.html" style="font-size:0.78rem;letter-spacing:0.12em;color:var(--ink-faint);">作品</a>
+    <a href="teaching.html" style="font-size:0.78rem;letter-spacing:0.12em;color:var(--ink-faint);">教学</a>
+    <a href="exhibitions.html" style="font-size:0.78rem;letter-spacing:0.12em;color:var(--ink-faint);">履历</a>
+    <a href="contact.html" style="font-size:0.78rem;letter-spacing:0.12em;color:var(--ink-faint);">联系</a>
+  </nav>
+  <div style="font-size:0.7rem;letter-spacing:0.1em;color:var(--ink-faint);">
+    河北艺术职业学院 · 王旭工笔花鸟画工作室 &nbsp;|&nbsp; © 2026
+  </div>
+</footer>
+
+<!-- 灯箱 -->
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-close" id="lbClose">✕</div>
+  <div class="lightbox-nav lightbox-prev" id="lbPrev">‹</div>
+  <div class="lightbox-inner">
+    <img class="lightbox-img" id="lbImg" src="" alt="">
+    <div class="lightbox-info">
+      <h3 id="lbTitle"></h3>
+      <p id="lbMeta"></p>
+    </div>
+  </div>
+  <div class="lightbox-nav lightbox-next" id="lbNext">›</div>
+</div>
+
+<script>
+var works = [
+  {src:'assets/images/work-01-(2000).jpg',title:'工笔花鸟·一',year:'2000',medium:'绢本设色'},
+  {src:'assets/images/work-02-(2001).jpg',title:'工笔花鸟·二',year:'2001',medium:'绢本设色'},
+  {src:'assets/images/work-03-(2002).jpg',title:'工笔花鸟·三',year:'2002',medium:'绢本设色'},
+  {src:'assets/images/work-04-(2003).jpg',title:'工笔花鸟·四',year:'2003',medium:'绢本设色'},
+  {src:'assets/images/work-05-(2004).jpg',title:'工笔花鸟·五',year:'2004',medium:'绢本设色'},
+  {src:'assets/images/work-06-(2005).jpg',title:'工笔花鸟·六',year:'2005',medium:'绢本设色'},
+  {src:'assets/images/work-07-(2006).jpg',title:'工笔花鸟·七',year:'2006',medium:'绢本设色'},
+  {src:'assets/images/work-08-(2007).jpg',title:'工笔花鸟·八',year:'2007',medium:'绢本设色'},
+  {src:'assets/images/work-09-(2008).jpg',title:'工笔花鸟·九',year:'2008',medium:'绢本设色'},
+  {src:'assets/images/work-10-(2009).jpg',title:'工笔花鸟·十',year:'2009',medium:'绢本设色'},
+  {src:'assets/images/work-11-(2010).jpg',title:'工笔花鸟·十一',year:'2010',medium:'绢本设色'},
+  {src:'assets/images/work-12-(2011).jpg',title:'工笔花鸟·十二',year:'2011',medium:'绢本设色'},
+  {src:'assets/images/work-13-(2012).jpg',title:'工笔花鸟·十三',year:'2012',medium:'绢本设色'},
+  {src:'assets/images/work-14-(2013).jpg',title:'工笔花鸟·十四',year:'2013',medium:'绢本设色'},
+  {src:'assets/images/work-15-(2014).jpg',title:'工笔花鸟·十五',year:'2014',medium:'绢本设色'},
+  {src:'assets/images/work-16-(2015).jpg',title:'工笔花鸟·十六',year:'2015',medium:'绢本设色'},
+  {src:'assets/images/work-17-(2016).jpg',title:'工笔花鸟·十七',year:'2016',medium:'绢本设色'},
+  {src:'assets/images/work-18-(2017).jpg',title:'工笔花鸟·十八',year:'2017',medium:'绢本设色'},
+  {src:'assets/images/work-19-(2018).jpg',title:'工笔花鸟·十九',year:'2018',medium:'绢本设色'},
+  {src:'assets/images/work-20-(2019).jpg',title:'工笔花鸟·二十',year:'2019',medium:'绢本设色'},
+  {src:'assets/images/work-21-(2020).jpg',title:'工笔花鸟·廿一',year:'2020',medium:'绢本设色'},
+  {src:'assets/images/work-22-(2021).jpg',title:'工笔花鸟·廿二',year:'2021',medium:'绢本设色'},
+  {src:'assets/images/work-23-(2022).jpg',title:'工笔花鸟·廿三',year:'2022',medium:'绢本设色'},
+  {src:'assets/images/work-24-(2023).jpg',title:'工笔花鸟·廿四',year:'2023',medium:'绢本设色'},
+  {src:'assets/images/work-25-(2024).jpg',title:'工笔花鸟·廿五',year:'2024',medium:'绢本设色'},
+  {src:'assets/images/work-26-(2025).jpg',title:'工笔花鸟·廿六',year:'2025',medium:'绢本设色'},
+  {src:'assets/images/work-27-(2026).jpg',title:'工笔花鸟·廿七',year:'2026',medium:'绢本设色'}
+];
+
+var featured = [4,9,13,17,21,24];
+var grid = document.getElementById('featuredGrid');
+featured.forEach(function(idx){
+  var w = works[idx];
+  grid.innerHTML += '<div class="work-card" data-idx="'+idx+'">'
+    +'<div class="work-card-img"><img src="'+w.src+'" alt="'+w.title+'" loading="lazy"></div>'
+    +'<div class="work-card-info"><div class="work-card-title">'+w.title+'</div>'
+    +'<div class="work-card-meta">'+w.year+' &nbsp;·&nbsp; '+w.medium+'</div></div></div>';
+});
+
+// 灯箱
+var lb = document.getElementById('lightbox');
+var lbImg = document.getElementById('lbImg');
+var lbTitle = document.getElementById('lbTitle');
+var lbMeta = document.getElementById('lbMeta');
+var curIdx = 0;
+
+function openLightbox(idx){
+  curIdx = idx;
+  var w = works[idx];
+  lbImg.src = w.src; lbTitle.textContent = w.title;
+  lbMeta.textContent = w.year+'年　'+w.medium;
+  lb.classList.add('open'); document.body.style.overflow='hidden';
+}
+function closeLightbox(){ lb.classList.remove('open'); document.body.style.overflow=''; }
+document.getElementById('lbClose').addEventListener('click', closeLightbox);
+lb.addEventListener('click', function(e){ if(e.target===lb) closeLightbox(); });
+document.getElementById('lbPrev').addEventListener('click', function(){
+  openLightbox((curIdx-1+works.length)%works.length);
+});
+document.getElementById('lbNext').addEventListener('click', function(){
+  openLightbox((curIdx+1)%works.length);
+});
+document.addEventListener('keydown', function(e){
+  if(!lb.classList.contains('open')) return;
+  if(e.key==='Escape') closeLightbox();
+  if(e.key==='ArrowLeft') openLightbox((curIdx-1+works.length)%works.length);
+  if(e.key==='ArrowRight') openLightbox((curIdx+1)%works.length);
+});
+document.getElementById('featuredGrid').addEventListener('click', function(e){
+  var card = e.target.closest('[data-idx]');
+  if(card) openLightbox(+card.dataset.idx);
+});
+
+// 汉堡菜单
+document.getElementById('navToggle').addEventListener('click', function(){
+  document.getElementById('navLinks').classList.toggle('open');
+});
+</script>
+</body>
+</html>
